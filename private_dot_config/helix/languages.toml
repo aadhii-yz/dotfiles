@@ -1,4 +1,4 @@
-#---
+#--- web
 # Tailwindcss: "npm i -g @tailwindcss/language-server"
 [language-server.tailwindcss-ls]
 command = "tailwindcss-language-server"
@@ -28,15 +28,80 @@ language-servers = [ "svelteserver", "tailwindcss-ls" ]
 [language.formatter]
 command = "prettier"
 args = ["--plugin", "prettier-plugin-svelte", "--plugin", "prettier-plugin-tailwindcss", "--stdin-filepath", "{file}"]
-#---
+#--- web
 
-# Set word wrap for .md and .txt files
+# C Formatter
+[[language]]
+name = "c"
+formatter = { command = "clang-format", args = ["--style={BasedOnStyle: LLVM, PointerAlignment: Left}"] }
+
+# IWE LSP
+[language-server.iwe]
+command = "iwes"
+
+# My jrnl-lsp
+[language-server.jrnl-lsp]
+command = "bun"
+args = ["run", "/home/pro/Workspace/Projects/jrnl-lsp/src/server.ts", "--stdio"]
+
 [[language]]
 name = "markdown"
+scope = "source.md"
+file-types = ["md", "markdown"]
+# language-servers = ["jrnl-lsp", "iwe"]
+# language-servers = ["iwe", "marksman"]
 soft-wrap.enable = true
+# formatter = { command = "jrnl-lsp" }
+auto-format = true
 
 [[language]]
 name = "plain-text"
 scope = "source.text"
 file-types = ["txt"]
 soft-wrap.enable = true
+
+[[language]]
+name = "scheme"
+language-servers = [ "steel-language-server" ]
+
+[language-server.steel-language-server]
+command = "steel-language-server"
+args = []
+
+# # lsp-ai setup
+# [language-server.lsp-ai]
+# command = "lsp-ai"
+# args = ["--stdio"]
+
+# [language-server.lsp-ai.config.memory]
+# file_store = {}
+
+# [language-server.lsp-ai.config.models.model1]
+# type = "ollama"
+# model = "qwen2.5-coder:1.5b"
+
+# [language-server.lsp-ai.config.completion]
+# model = "model1"
+
+# [language-server.lsp-ai.config.completion.parameters]
+# max_context = 2000
+
+# [language-server.lsp-ai.config.completion.parameters.options]
+# num_predict = 32
+
+# # lsp-ai with languages
+# [[language]]
+# name = "python"
+# language-servers = ["pylsp", "lsp-ai"]
+
+# [[language]]
+# name = "rust"
+# language-servers = ["rust-analyzer", "lsp-ai"]
+
+# [[language]]
+# name = "javascript"
+# language-servers = ["typescript-language-server", "lsp-ai"]
+
+# [[language]]
+# name = "typescript"
+# language-servers = ["typescript-language-server", "lsp-ai"]

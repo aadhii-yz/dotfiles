@@ -122,4 +122,21 @@ alias hx="helix"
 # godoc server on :9060, shortcut exists in chromium home page
 alias godocs="godoc -http=:9060 > /dev/null &"
 
+# CUDA libraries for Ollama GPU support
+export LD_LIBRARY_PATH="/opt/cuda/lib64:/usr/lib:$LD_LIBRARY_PATH"
+export OLLAMA_API_BASE="http://localhost:11434"
+
+# Local AI shortcuts
+alias ai-start="~/localAI/ai-start.sh"
+alias ai-stop="~/localAI/ai-stop.sh"
+
 ##
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# exporting secrets
+[[ -f "$HOME/.secrets" ]] && . "$HOME/.secrets"
+
+# Cloudflare AI Gateway wrapper for opencode
+alias opencode='opencode-aig'

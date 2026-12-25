@@ -28,5 +28,12 @@ render = true
 "A-l" = "jump_forward"
 "A-h" = "jump_backward"
 
-[keys.insert]
-"A-c" = "normal_mode"
+# [keys.insert]
+# "A-c" = "normal_mode"
+
+[keys.insert."C-v"]
+d = ["normal_mode", ":insert-output date +%%Y-%%m-%%d | tr -d '\n'", "append_mode"]
+w = ["normal_mode", ":insert-output pwd | tr -d '\n'", "append_mode"]
+t = ":append-output pwd | tr -d '\n'"
+
+

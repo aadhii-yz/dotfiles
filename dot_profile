@@ -30,8 +30,19 @@ if [[ -d "$HOME/.bun" ]]; then
   export PATH="$BUN_INSTALL/bin:$PATH"
 fi
 
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# exporting secrets
+[[ -f "$HOME/.secrets" ]] && . "$HOME/.secrets"
+
 # For Flutter and Android development
-export ANDROID_HOME=/opt/android-sdk
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
-export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
+# export ANDROID_HOME=/opt/android-sdk
+# export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+# export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
 export CHROME_EXECUTABLE=/usr/sbin/chromium

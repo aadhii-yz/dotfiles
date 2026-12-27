@@ -115,28 +115,17 @@ source $ZSH/oh-my-zsh.sh
 setopt HIST_IGNORE_ALL_DUPS
 
 # Defining my aliases:
-alias brightness="xrandr --output eDP-1 --brightness"
-alias vol="pactl set-sink-volume @DEFAULT_SINK@"
 alias cat="bat"
 alias hx="helix"
 # godoc server on :9060, shortcut exists in chromium home page
-alias godocs="godoc -http=:9060 > /dev/null &"
+# alias godocs="godoc -http=:9060 > /dev/null &"
 
 # CUDA libraries for Ollama GPU support
-export LD_LIBRARY_PATH="/opt/cuda/lib64:/usr/lib:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="/opt/cuda/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export OLLAMA_API_BASE="http://localhost:11434"
-
-# Local AI shortcuts
-alias ai-start="~/localAI/ai-start.sh"
-alias ai-stop="~/localAI/ai-stop.sh"
 
 ##
 
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
-# exporting secrets
-[[ -f "$HOME/.secrets" ]] && . "$HOME/.secrets"
-
 # Cloudflare AI Gateway wrapper for opencode
-alias opencode='opencode-aig'
+# alias opencode='opencode-aig'
+
